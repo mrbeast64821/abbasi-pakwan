@@ -312,3 +312,58 @@
     inset: -1px;
   }
 }
+
+/* ============================================================
+   Cinematic — global animation utilities
+   ============================================================ */
+
+/* Glitch hover for nav links — uses data-text duplicate via ::before/::after */
+.glitch-link {
+  position: relative;
+}
+.glitch-link::before,
+.glitch-link::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.glitch-link:hover::before {
+  opacity: 0.85;
+  color: #ff3a3a;
+  transform: translate(-2px, 0);
+  text-shadow: 0 0 6px rgba(255, 60, 60, 0.6);
+  animation: glitchA 0.4s steps(2, end) infinite;
+}
+.glitch-link:hover::after {
+  opacity: 0.85;
+  color: #5af3ff;
+  transform: translate(2px, 0);
+  text-shadow: 0 0 6px rgba(90, 243, 255, 0.6);
+  animation: glitchB 0.4s steps(2, end) infinite;
+}
+.glitch-link:hover {
+  text-shadow: 0 0 12px rgba(255, 220, 120, 0.7), 0 0 24px rgba(218, 165, 32, 0.4);
+}
+@keyframes glitchA {
+  0%, 100% { clip-path: inset(0 0 60% 0); transform: translate(-2px, -1px); }
+  50%      { clip-path: inset(40% 0 20% 0); transform: translate(-3px, 1px); }
+}
+@keyframes glitchB {
+  0%, 100% { clip-path: inset(60% 0 0 0); transform: translate(2px, 1px); }
+  50%      { clip-path: inset(20% 0 40% 0); transform: translate(3px, -1px); }
+}
+
+/* Cinematic float-in (used by sections without scroll-reveal wrappers) */
+@keyframes cineFadeUp {
+  0%   { opacity: 0; transform: translateY(40px); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.cine-fade-up {
+  animation: cineFadeUp 1s ease-out both;
+}

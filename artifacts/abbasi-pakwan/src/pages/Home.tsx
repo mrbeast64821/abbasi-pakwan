@@ -1,8 +1,12 @@
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import { Phone, MapPin, Clock, ChevronRight, Star, UtensilsCrossed } from "lucide-react";
 import MagneticHeading, { MagneticNode } from "@/components/cinematic/MagneticHeading";
 import GlassCard from "@/components/cinematic/GlassCard";
 import ScrollReveal from "@/components/cinematic/ScrollReveal";
+import CinematicHeroBg from "@/components/cinematic/CinematicHeroBg";
+import LiquidDistort from "@/components/cinematic/LiquidDistort";
+import { useSound } from "@/components/cinematic/SoundProvider";
 
 const features = [
   {
@@ -61,24 +65,22 @@ const testimonials = [
 ];
 
 export default function Home() {
+  const { playBassDrop, playHover, playSizzle } = useSound();
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
+      {/* Hero Section — Ken Burns + scanlines + film grain */}
+      <CinematicHeroBg image="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1600&q=85">
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Background */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=1400&q=80')`,
-          }}
-        />
-        <div className="hero-overlay absolute inset-0" />
-
         {/* Decorative gold lines */}
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-800 via-yellow-400 to-yellow-800" />
-        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-800 via-yellow-400 to-yellow-800" />
+        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-800 via-yellow-400 to-yellow-800 z-[6]" />
+        <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-yellow-800 via-yellow-400 to-yellow-800 z-[6]" />
 
-        <div className="relative z-10 text-center px-4 max-w-5xl mx-auto pt-24">
+        <motion.div
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
+          className="relative z-10 text-center px-4 max-w-5xl mx-auto pt-24"
+        >
           {/* Ornamental Top */}
           <div className="flex items-center justify-center gap-4 mb-6">
             <div className="h-px w-16 bg-yellow-400/60" />
@@ -113,24 +115,37 @@ export default function Home() {
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <MagneticNode>
-              <Link
-                href="/booking"
-                data-testid="link-book-catering"
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-black font-bold px-8 py-4 rounded-full transition-all duration-200 shadow-xl hover:shadow-yellow-500/30 text-base"
+              <motion.div
+                whileHover={{ scale: 1.08, rotate: -1 }}
+                whileTap={{ scale: 0.94 }}
+                onMouseEnter={() => { playHover(); playSizzle(0.5); }}
+                onClick={playBassDrop}
               >
-                Book Catering
-                <ChevronRight size={18} />
-              </Link>
+                <Link
+                  href="/booking"
+                  data-testid="link-book-catering"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-black font-bold px-8 py-4 rounded-full text-base"
+                  style={{ boxShadow: "0 0 30px rgba(218,165,32,0.45), 0 0 60px rgba(218,165,32,0.18)" }}
+                >
+                  Book Catering
+                  <ChevronRight size={18} />
+                </Link>
+              </motion.div>
             </MagneticNode>
             <MagneticNode>
-              <a
+              <motion.a
                 href="tel:03424235740"
                 data-testid="link-call-hero"
-                className="inline-flex items-center gap-2 border-2 border-yellow-400 text-yellow-300 hover:bg-yellow-400/20 font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
+                whileHover={{ scale: 1.08, rotate: 1 }}
+                whileTap={{ scale: 0.94 }}
+                onMouseEnter={playHover}
+                onClick={playBassDrop}
+                className="inline-flex items-center gap-2 border-2 border-yellow-400 text-yellow-300 hover:bg-yellow-400/20 font-semibold px-8 py-4 rounded-full text-base"
+                style={{ boxShadow: "inset 0 0 12px rgba(218,165,32,0.2)" }}
               >
                 <Phone size={18} />
                 Call for Delivery
-              </a>
+              </motion.a>
             </MagneticNode>
           </div>
 
@@ -149,15 +164,16 @@ export default function Home() {
               <span className="text-yellow-100 text-sm">Delivery 9 AM – 5 PM</span>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce z-[6]">
           <div className="w-6 h-10 rounded-full border-2 border-yellow-400/60 flex justify-center pt-2">
             <div className="w-1 h-3 bg-yellow-400/60 rounded-full animate-pulse" />
           </div>
         </div>
       </section>
+      </CinematicHeroBg>
 
       {/* Specialties Banners */}
       <section className="py-16 bg-gradient-to-b from-[#1a0000] to-[#2d0000]">
@@ -172,16 +188,23 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Wedding Catering Banner */}
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              whileHover={{ scale: 1.02, rotate: -0.4 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
               className="relative rounded-2xl overflow-hidden group cursor-pointer"
               style={{ minHeight: "280px" }}
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=800&q=80')`,
-                }}
-              />
+              <LiquidDistort intensity={10} speed={3} className="absolute inset-0">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    backgroundImage: `url('https://images.unsplash.com/photo-1547573854-74d2a71d0826?w=800&q=80')`,
+                  }}
+                />
+              </LiquidDistort>
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
               <div className="absolute inset-0 border-2 border-yellow-600/30 rounded-2xl pointer-events-none" />
               <div className="relative z-10 flex flex-col justify-end p-8 h-full" style={{ minHeight: "280px" }}>
@@ -200,19 +223,26 @@ export default function Home() {
                   Learn More <ChevronRight size={16} />
                 </Link>
               </div>
-            </div>
+            </motion.div>
 
             {/* Degi Pakwan Banner */}
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 50 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              whileHover={{ scale: 1.02, rotate: 0.4 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="relative rounded-2xl overflow-hidden group cursor-pointer"
               style={{ minHeight: "280px" }}
             >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
-                style={{
-                  backgroundImage: `url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&q=80')`,
-                }}
-              />
+              <LiquidDistort intensity={12} speed={4} className="absolute inset-0">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105"
+                  style={{
+                    backgroundImage: `url('https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&q=80')`,
+                  }}
+                />
+              </LiquidDistort>
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
               <div className="absolute inset-0 border-2 border-yellow-600/30 rounded-2xl pointer-events-none" />
               <div className="relative z-10 flex flex-col justify-end p-8 h-full" style={{ minHeight: "280px" }}>
@@ -231,7 +261,7 @@ export default function Home() {
                   View Menu <ChevronRight size={16} />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>

@@ -17,6 +17,8 @@ import LiquidBackground from "@/components/cinematic/LiquidBackground";
 import FloatingSpices from "@/components/cinematic/FloatingSpices";
 import GoldenGate from "@/components/cinematic/GoldenGate";
 import SoundProvider from "@/components/cinematic/SoundProvider";
+import AuthModalProvider from "@/components/cinematic/AuthModal";
+import MouseSpotlight from "@/components/cinematic/MouseSpotlight";
 
 const queryClient = new QueryClient();
 
@@ -42,18 +44,13 @@ function Router() {
 }
 
 function App() {
-  // Cinematic loader — only on first visit per session
   const [showLoader, setShowLoader] = useState<boolean>(() => {
     if (typeof window === "undefined") return true;
     return sessionStorage.getItem("abbasi_entered") !== "1";
   });
 
   useEffect(() => {
-    if (!showLoader) {
-      document.body.style.overflow = "";
-    } else {
-      document.body.style.overflow = "hidden";
-    }
+    document.body.style.overflow = showLoader ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -68,13 +65,16 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <SoundProvider>
-          <LiquidBackground />
-          <FloatingSpices count={18} />
-          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-            <Router />
-          </WouterRouter>
-          <Toaster />
-          {showLoader && <CinematicLoader onEnter={handleEnter} />}
+          <AuthModalProvider>
+            <LiquidBackground />
+            <FloatingSpices count={18} />
+            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+              <Router />
+            </WouterRouter>
+            <MouseSpotlight />
+            <Toaster />
+            {showLoader && <CinematicLoader onEnter={handleEnter} />}
+          </AuthModalProvider>
         </SoundProvider>
       </TooltipProvider>
     </QueryClientProvider>
