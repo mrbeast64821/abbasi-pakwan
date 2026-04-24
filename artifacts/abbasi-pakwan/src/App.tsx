@@ -19,6 +19,7 @@ import GoldenGate from "@/components/cinematic/GoldenGate";
 import SoundProvider from "@/components/cinematic/SoundProvider";
 import AuthModalProvider from "@/components/cinematic/AuthModal";
 import MouseSpotlight from "@/components/cinematic/MouseSpotlight";
+import IdleSteam from "@/components/cinematic/IdleSteam";
 
 const queryClient = new QueryClient();
 
@@ -72,6 +73,7 @@ function App() {
               <Router />
             </WouterRouter>
             <MouseSpotlight />
+            <IdleSteam />
             <Toaster />
             {showLoader && <CinematicLoader onEnter={handleEnter} />}
           </AuthModalProvider>

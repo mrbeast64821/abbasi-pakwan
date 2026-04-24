@@ -367,3 +367,92 @@
 .cine-fade-up {
   animation: cineFadeUp 1s ease-out both;
 }
+
+/* ============================================================
+   Gold-pulse halo for cards in viewport
+   ============================================================ */
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(218, 165, 32, 0.18),
+      0 0 18px rgba(218, 165, 32, 0.18),
+      0 0 36px rgba(218, 165, 32, 0.06);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(218, 165, 32, 0.35),
+      0 0 30px rgba(218, 165, 32, 0.45),
+      0 0 60px rgba(218, 165, 32, 0.18);
+  }
+}
+.gold-pulse {
+  animation: goldPulse 3.2s ease-in-out infinite;
+}
+
+/* ============================================================
+   Glitch-in section reveal
+   ============================================================ */
+@keyframes glitchReveal {
+  0%   { opacity: 0; clip-path: inset(45% 0 45% 0); transform: translate(-6px, 0) skewX(-2deg); filter: hue-rotate(20deg) saturate(2); }
+  20%  { opacity: 0.7; clip-path: inset(15% 0 60% 0); transform: translate(8px, 0) skewX(3deg); filter: hue-rotate(-15deg) saturate(1.6); }
+  40%  { opacity: 0.85; clip-path: inset(60% 0 10% 0); transform: translate(-4px, 0) skewX(-1deg); filter: none; }
+  60%  { opacity: 1; clip-path: inset(0); transform: translate(2px, 0); }
+  100% { opacity: 1; clip-path: inset(0); transform: translate(0, 0); }
+}
+.glitch-reveal {
+  animation: glitchReveal 0.85s steps(8, end) both;
+}
+
+/* ============================================================
+   Idle steam — anime-style rising vapor over food images
+   Apply class `.steam-on-idle` to any positioned element.
+   When body[data-idle="1"] is set (5s no input), the steam fades in.
+   ============================================================ */
+.steam-on-idle {
+  position: relative;
+}
+.steam-on-idle::before,
+.steam-on-idle::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 60%;
+  height: 80%;
+  pointer-events: none;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(closest-side, rgba(255, 250, 235, 0.55), rgba(255, 250, 235, 0));
+  opacity: 0;
+  transform: translate(-50%, 30%) scale(0.6);
+  transition: opacity 0.9s ease;
+  filter: blur(14px);
+  mix-blend-mode: screen;
+  z-index: 5;
+}
+.steam-on-idle::after {
+  width: 40%;
+  height: 60%;
+  left: 35%;
+  background: radial-gradient(closest-side, rgba(255, 255, 245, 0.45), rgba(255, 255, 245, 0));
+  filter: blur(20px);
+}
+body[data-idle="1"] .steam-on-idle::before {
+  opacity: 0.55;
+  animation: steamRise 6s ease-in-out infinite;
+}
+body[data-idle="1"] .steam-on-idle::after {
+  opacity: 0.4;
+  animation: steamRise 7.5s ease-in-out infinite reverse;
+  animation-delay: 0.8s;
+}
+@keyframes steamRise {
+  0%   { transform: translate(-50%, 30%) scale(0.6); opacity: 0; }
+  20%  { opacity: 0.55; }
+  60%  { opacity: 0.45; }
+  100% { transform: translate(-50%, -90%) scale(1.4); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gold-pulse, .glitch-reveal { animation: none; }
+  body[data-idle="1"] .steam-on-idle::before,
+  body[data-idle="1"] .steam-on-idle::after { animation: none; opacity: 0.25; }
+}

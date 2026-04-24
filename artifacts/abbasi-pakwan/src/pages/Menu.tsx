@@ -1,5 +1,9 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { Phone, AlertCircle } from "lucide-react";
+import GlitchIn from "@/components/cinematic/GlitchIn";
+import GoldPulseCard from "@/components/cinematic/GoldPulseCard";
+import { useSound } from "@/components/cinematic/SoundProvider";
 
 const CHICKEN_PRICE_NOTE = "Price depends on chicken market rate";
 
@@ -89,12 +93,15 @@ const WA_ICON = (
 );
 
 export default function Menu() {
+  const { playHover, playSizzle, playBassDrop, vibrate } = useSound();
   const [activeCategory, setActiveCategory] = useState("salan");
   const current = menuCategories.find((c) => c.id === activeCategory)!;
+  const onCallClick = () => { playBassDrop(); vibrate([12, 30, 18]); };
 
   return (
     <div className="min-h-screen pt-16">
       {/* Hero */}
+      <GlitchIn>
       <section className="relative py-20 bg-gradient-to-br from-[#2D0000] via-[#5C0000] to-[#3D0000] text-center overflow-hidden">
         <div
           className="absolute inset-0 opacity-10"
@@ -110,16 +117,21 @@ export default function Menu() {
           <div className="font-amiri text-xl text-yellow-300/80 mb-4">مینو</div>
           <div className="section-divider mb-5" />
           {/* Prominent Call Button in hero */}
-          <a
+          <motion.a
             href="tel:03424235740"
             data-testid="link-call-hero-menu"
-            className="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-7 py-3.5 rounded-full shadow-xl transition-all text-base ring-4 ring-yellow-400/30"
+            whileHover={{ scale: 1.07, rotate: -1 }}
+            whileTap={{ scale: 0.94 }}
+            onMouseEnter={playHover}
+            onClick={onCallClick}
+            className="inline-flex items-center gap-2 bg-yellow-500 hover:bg-yellow-400 text-black font-bold px-7 py-3.5 rounded-full shadow-xl text-base ring-4 ring-yellow-400/30"
           >
             <Phone size={18} />
             Call: 0342-4235740
-          </a>
+          </motion.a>
         </div>
       </section>
+      </GlitchIn>
 
       {/* ===== CHICKEN RATE POLICY — Very Visible Box ===== */}
       <div className="bg-gradient-to-r from-amber-600 to-yellow-500 shadow-md">
@@ -191,17 +203,19 @@ export default function Menu() {
           {/* Items Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {current.items.map((item, i) => (
-              <div
-                key={i}
-                data-testid={`card-menu-item-${i}`}
-                className={`bg-white rounded-xl p-4 shadow-sm border menu-item-hover group flex flex-col gap-3 ${
+              <GoldPulseCard
+                key={`${current.id}-${i}`}
+                index={i}
+                hoverTilt={0.4}
+                testId={`card-menu-item-${i}`}
+                className={`bg-white rounded-xl p-4 shadow-sm border steam-on-idle group flex flex-col gap-3 ${
                   item.highlight
                     ? "border-yellow-400 ring-1 ring-yellow-300"
                     : "border-yellow-100"
                 }`}
               >
                 {/* Top row: emoji + name + price */}
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 relative z-10">
                   <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-50 to-yellow-50 border border-yellow-200 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform shadow-sm">
                     {item.emoji}
                   </div>
@@ -240,7 +254,7 @@ export default function Menu() {
                     </span>
                   )}
                 </div>
-              </div>
+              </GoldPulseCard>
             ))}
           </div>
 
@@ -251,24 +265,32 @@ export default function Menu() {
               <p className="text-gray-500 text-sm">Call us — we'll tell you the latest rates & confirm your order.</p>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <a
+              <motion.a
                 href="tel:03424235740"
                 data-testid="link-call-price"
-                className="inline-flex items-center justify-center gap-2 bg-red-700 hover:bg-red-600 text-white font-bold px-6 py-3 rounded-full transition-all shadow-lg text-sm ring-2 ring-red-700/30 hover:ring-red-500/50"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                onMouseEnter={() => { playHover(); playSizzle(0.4); }}
+                onClick={onCallClick}
+                className="inline-flex items-center justify-center gap-2 bg-red-700 hover:bg-red-600 text-white font-bold px-6 py-3 rounded-full shadow-lg text-sm ring-2 ring-red-700/30 hover:ring-red-500/50"
               >
                 <Phone size={16} />
                 Call 0342-4235740
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="https://wa.me/923424235740"
                 data-testid="link-wa-price"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-semibold px-6 py-3 rounded-full transition-colors text-sm"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.94 }}
+                onMouseEnter={playHover}
+                onClick={onCallClick}
+                className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-semibold px-6 py-3 rounded-full text-sm"
               >
                 {WA_ICON}
                 WhatsApp
-              </a>
+              </motion.a>
             </div>
           </div>
 
@@ -281,33 +303,42 @@ export default function Menu() {
               Delivery available <strong>9 AM – 5 PM</strong> · Dine-in <strong>7 AM – 8 PM</strong> · Daily
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a
+              <motion.a
                 href="tel:03424235740"
                 data-testid="link-call-menu"
-                className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-black font-bold px-8 py-3.5 rounded-full transition-colors shadow-xl text-base"
+                whileHover={{ scale: 1.06, rotate: -1 }}
+                whileTap={{ scale: 0.94 }}
+                onMouseEnter={() => { playHover(); playSizzle(0.5); }}
+                onClick={onCallClick}
+                className="inline-flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-black font-bold px-8 py-3.5 rounded-full shadow-xl text-base"
               >
                 <Phone size={18} />
                 Call: 0342-4235740
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href="https://wa.me/923424235740"
                 data-testid="link-whatsapp-menu"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-semibold px-8 py-3.5 rounded-full transition-colors text-base"
+                whileHover={{ scale: 1.06, rotate: 1 }}
+                whileTap={{ scale: 0.94 }}
+                onMouseEnter={playHover}
+                onClick={onCallClick}
+                className="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-white font-semibold px-8 py-3.5 rounded-full text-base"
               >
                 {WA_ICON}
                 WhatsApp Order
-              </a>
+              </motion.a>
             </div>
           </div>
         </div>
       </section>
 
       {/* Catering Note */}
+      <GlitchIn>
       <section className="py-12 bg-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-8">
+          <div className="bg-yellow-50 border border-yellow-200 rounded-2xl p-8 gold-pulse">
             <div className="text-3xl mb-3">🍽️</div>
             <h3 className="font-serif text-2xl font-bold text-gray-900 mb-1">
               Catering for Large Events
@@ -316,17 +347,22 @@ export default function Menu() {
             <p className="text-gray-600 text-sm mb-6">
               All menu items are available for bulk catering — Weddings, Funerals, Corporate Events, and all gatherings. Contact us for customized packages and pricing.
             </p>
-            <a
+            <motion.a
               href="tel:03424235740"
               data-testid="link-catering-menu"
-              className="inline-flex items-center gap-2 bg-red-700 hover:bg-red-600 text-white font-bold px-10 py-3.5 rounded-full transition-colors shadow-lg text-base"
+              whileHover={{ scale: 1.07 }}
+              whileTap={{ scale: 0.94 }}
+              onMouseEnter={playHover}
+              onClick={onCallClick}
+              className="inline-flex items-center gap-2 bg-red-700 hover:bg-red-600 text-white font-bold px-10 py-3.5 rounded-full shadow-lg text-base"
             >
               <Phone size={18} />
               Call: 0342-4235740
-            </a>
+            </motion.a>
           </div>
         </div>
       </section>
+      </GlitchIn>
     </div>
   );
 }

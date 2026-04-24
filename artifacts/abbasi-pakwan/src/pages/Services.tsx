@@ -1,5 +1,9 @@
 import { Link } from "wouter";
+import { motion } from "framer-motion";
 import { CheckCircle, Phone, ChevronRight } from "lucide-react";
+import GlitchIn from "@/components/cinematic/GlitchIn";
+import GoldPulseCard from "@/components/cinematic/GoldPulseCard";
+import { useSound } from "@/components/cinematic/SoundProvider";
 
 const services = [
   {
@@ -83,9 +87,12 @@ const whyUs = [
 ];
 
 export default function Services() {
+  const { playHover, playSizzle, playBassDrop, vibrate } = useSound();
+  const onCallClick = () => { playBassDrop(); vibrate([12, 30, 18]); };
   return (
     <div className="min-h-screen pt-16">
       {/* Hero */}
+      <GlitchIn>
       <section className="relative py-20 bg-gradient-to-br from-[#2D0000] via-[#5C0000] to-[#3D0000] text-center overflow-hidden">
         <div className="relative z-10 max-w-3xl mx-auto px-4">
           <p className="text-yellow-400/70 text-sm tracking-[0.3em] uppercase mb-3">What We Offer</p>
@@ -98,15 +105,19 @@ export default function Services() {
           </p>
         </div>
       </section>
+      </GlitchIn>
 
       {/* Service Cards */}
+      <GlitchIn>
       <section className="py-16 bg-[#faf5ed]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-8">
             {services.map((svc, i) => (
-              <div
+              <GoldPulseCard
                 key={i}
-                data-testid={`card-service-${i}`}
+                index={i}
+                hoverTilt={0.3}
+                testId={`card-service-${i}`}
                 className="bg-white rounded-2xl shadow-md border border-yellow-100 overflow-hidden"
               >
                 <div className={`h-2 bg-gradient-to-r ${svc.bg}`} />
@@ -139,13 +150,15 @@ export default function Services() {
                     </div>
                   </div>
                 </div>
-              </div>
+              </GoldPulseCard>
             ))}
           </div>
         </div>
       </section>
+      </GlitchIn>
 
       {/* Cuisine Types */}
+      <GlitchIn>
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -158,10 +171,12 @@ export default function Services() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {cuisines.map((cuisine, i) => (
-              <div
+              <GoldPulseCard
                 key={i}
-                data-testid={`card-cuisine-${i}`}
-                className={`border rounded-2xl p-6 ${cuisine.color} card-hover`}
+                index={i}
+                hoverTilt={i % 2 === 0 ? -0.6 : 0.6}
+                testId={`card-cuisine-${i}`}
+                className={`border rounded-2xl p-6 ${cuisine.color}`}
               >
                 <div className="text-4xl mb-3">{cuisine.icon}</div>
                 <div className="flex items-center gap-3 mb-4">
@@ -180,13 +195,15 @@ export default function Services() {
                     </span>
                   ))}
                 </div>
-              </div>
+              </GoldPulseCard>
             ))}
           </div>
         </div>
       </section>
+      </GlitchIn>
 
       {/* Why Choose Us */}
+      <GlitchIn>
       <section className="py-16 bg-gradient-to-br from-[#6B0000] to-[#3D0000]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -199,10 +216,13 @@ export default function Services() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {whyUs.map((item, i) => (
-              <div
+              <GoldPulseCard
                 key={i}
-                data-testid={`card-why-${i}`}
-                className="flex gap-4 bg-white/10 backdrop-blur-sm border border-yellow-600/20 rounded-xl p-5 hover:bg-white/15 transition-colors"
+                index={i}
+                hoverTilt={0.4}
+                sizzle={false}
+                testId={`card-why-${i}`}
+                className="flex gap-4 bg-white/10 backdrop-blur-sm border border-yellow-600/20 rounded-xl p-5"
               >
                 <div className="w-8 h-8 rounded-full bg-yellow-500/20 border border-yellow-500/30 flex items-center justify-center shrink-0 mt-0.5">
                   <CheckCircle size={16} className="text-yellow-400" />
@@ -211,13 +231,15 @@ export default function Services() {
                   <h3 className="text-white font-semibold mb-1 text-sm">{item.title}</h3>
                   <p className="text-yellow-200/60 text-xs leading-relaxed">{item.desc}</p>
                 </div>
-              </div>
+              </GoldPulseCard>
             ))}
           </div>
         </div>
       </section>
+      </GlitchIn>
 
       {/* Book Now CTA */}
+      <GlitchIn>
       <section className="py-16 bg-white text-center">
         <div className="max-w-2xl mx-auto px-4">
           <div className="text-4xl mb-4">🎊</div>
@@ -228,25 +250,38 @@ export default function Services() {
             Contact us today to discuss your event requirements and get a customized catering package.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              href="/booking"
-              data-testid="link-book-services"
-              className="inline-flex items-center justify-center gap-2 bg-red-700 hover:bg-red-600 text-white font-bold px-8 py-4 rounded-full transition-colors shadow-lg text-base"
+            <motion.div
+              whileHover={{ scale: 1.07, rotate: -1 }}
+              whileTap={{ scale: 0.94 }}
+              onMouseEnter={() => { playHover(); playSizzle(0.5); }}
+              onClick={onCallClick}
             >
-              Book Catering
-              <ChevronRight size={18} />
-            </Link>
-            <a
+              <Link
+                href="/booking"
+                data-testid="link-book-services"
+                className="inline-flex items-center justify-center gap-2 bg-red-700 hover:bg-red-600 text-white font-bold px-8 py-4 rounded-full shadow-lg text-base"
+                style={{ boxShadow: "0 0 30px rgba(218,165,32,0.35)" }}
+              >
+                Book Catering
+                <ChevronRight size={18} />
+              </Link>
+            </motion.div>
+            <motion.a
               href="tel:03424235740"
               data-testid="link-call-services"
-              className="inline-flex items-center justify-center gap-2 border-2 border-red-700 text-red-700 hover:bg-red-50 font-semibold px-8 py-4 rounded-full transition-colors text-base"
+              whileHover={{ scale: 1.07, rotate: 1 }}
+              whileTap={{ scale: 0.94 }}
+              onMouseEnter={playHover}
+              onClick={onCallClick}
+              className="inline-flex items-center justify-center gap-2 border-2 border-red-700 text-red-700 hover:bg-red-50 font-semibold px-8 py-4 rounded-full text-base"
             >
               <Phone size={18} />
               0342-4235740
-            </a>
+            </motion.a>
           </div>
         </div>
       </section>
+      </GlitchIn>
     </div>
   );
 }
