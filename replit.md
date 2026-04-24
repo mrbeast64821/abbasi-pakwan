@@ -54,3 +54,18 @@ See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and pa
 - Responsive navbar with mobile hamburger menu
 - Google Maps iframe embedded in Home and Booking pages
 - Scroll-to-top animation on hero, gallery lightbox
+
+#### Cinematic Layer (`src/components/cinematic/`)
+- **CinematicLoader**: Gold-dust particle system that converges to form an "A" logo, then reveals "ABBASI PAKWAN" brand text + "ENTER" button. On click, fires a glass-shatter exit transition. Shown once per session via `sessionStorage["abbasi_entered"]`.
+- **SoundProvider**: Web Audio API context (no asset cost). Synthesizes hover/enter tones. Mute toggle bottom-left, persisted in `localStorage["abbasi_sound"]` (default off).
+- **LiquidBackground**: Fixed canvas behind content (z-[-10]) drawing slow-drifting maroon-to-obsidian radial blobs that subtly track the cursor.
+- **FloatingSpices**: Lightweight canvas with parallax spice glyphs.
+- **MagneticHeading / MagneticNode**: Per-letter cursor-leaning typography with ghost reflection layer.
+- **GlassCard**: Backdrop-blur glass panel with cursor-tilt and gold inner stroke.
+- **GoldenGate**: Animated closing gold doors before footer revealing "Abbasi Pakwan — The End of Hunger".
+- **ScrollReveal**: IntersectionObserver-based fade-up wrapper.
+
+#### Cinematic Conventions
+- All animations run on native `requestAnimationFrame` for performance (gsap is installed but not currently imported).
+- Loader has a 2.2s `setTimeout` fallback so the "ready" state activates even if RAF is throttled (e.g. during automated screenshots / background tabs).
+- All cinematic backgrounds use `position: fixed`, negative or low z-index, and `pointer-events: none` so they never block interaction.

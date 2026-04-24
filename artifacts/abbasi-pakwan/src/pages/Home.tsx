@@ -1,5 +1,8 @@
 import { Link } from "wouter";
 import { Phone, MapPin, Clock, ChevronRight, Star, UtensilsCrossed } from "lucide-react";
+import MagneticHeading, { MagneticNode } from "@/components/cinematic/MagneticHeading";
+import GlassCard from "@/components/cinematic/GlassCard";
+import ScrollReveal from "@/components/cinematic/ScrollReveal";
 
 const features = [
   {
@@ -85,9 +88,12 @@ export default function Home() {
             <div className="h-px w-16 bg-yellow-400/60" />
           </div>
 
-          <h1 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4 drop-shadow-2xl">
-            Abbasi Pakwan Center
-          </h1>
+          <MagneticHeading
+            text="Abbasi Pakwan Center"
+            as="h1"
+            className="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-4 drop-shadow-2xl"
+            ghostClassName="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold text-yellow-400/30 leading-tight"
+          />
 
           <div className="font-amiri text-xl sm:text-2xl text-yellow-300 mb-3 tracking-wide">
             عباسی پکوان سینٹر
@@ -106,22 +112,26 @@ export default function Home() {
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <Link
-              href="/booking"
-              data-testid="link-book-catering"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-black font-bold px-8 py-4 rounded-full transition-all duration-200 shadow-xl hover:shadow-yellow-500/30 text-base"
-            >
-              Book Catering
-              <ChevronRight size={18} />
-            </Link>
-            <a
-              href="tel:03424235740"
-              data-testid="link-call-hero"
-              className="inline-flex items-center gap-2 border-2 border-yellow-400 text-yellow-300 hover:bg-yellow-400/20 font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
-            >
-              <Phone size={18} />
-              Call for Delivery
-            </a>
+            <MagneticNode>
+              <Link
+                href="/booking"
+                data-testid="link-book-catering"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600 to-yellow-500 hover:from-yellow-500 hover:to-yellow-400 text-black font-bold px-8 py-4 rounded-full transition-all duration-200 shadow-xl hover:shadow-yellow-500/30 text-base"
+              >
+                Book Catering
+                <ChevronRight size={18} />
+              </Link>
+            </MagneticNode>
+            <MagneticNode>
+              <a
+                href="tel:03424235740"
+                data-testid="link-call-hero"
+                className="inline-flex items-center gap-2 border-2 border-yellow-400 text-yellow-300 hover:bg-yellow-400/20 font-semibold px-8 py-4 rounded-full transition-all duration-200 text-base"
+              >
+                <Phone size={18} />
+                Call for Delivery
+              </a>
+            </MagneticNode>
           </div>
 
           {/* Info Pills */}
@@ -292,36 +302,36 @@ export default function Home() {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 bg-[#faf5ed]">
+      <section className="py-16 bg-gradient-to-br from-[#1a0000] to-[#0a0000]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
-            <p className="text-red-700/70 text-sm tracking-[0.3em] uppercase mb-3">Happy Customers</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              What People <span className="text-red-700">Say</span>
+            <p className="text-yellow-400/70 text-sm tracking-[0.3em] uppercase mb-3">Happy Customers</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mb-4">
+              What People <span className="text-yellow-400">Say</span>
             </h2>
             <div className="section-divider mb-4" />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (
-              <div
-                key={i}
-                data-testid={`card-testimonial-${i}`}
-                className="bg-white rounded-xl p-6 shadow-md border border-yellow-100 card-hover"
-              >
-                <div className="flex gap-1 mb-3">
-                  {Array.from({ length: t.rating }).map((_, j) => (
-                    <Star key={j} size={16} fill="#DAA520" className="text-yellow-500" />
-                  ))}
-                </div>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-full bg-gradient-to-br from-red-700 to-red-900 flex items-center justify-center text-white font-bold text-sm">
-                    {t.name.charAt(0)}
+              <ScrollReveal key={i} delay={i * 0.12}>
+                <GlassCard className="p-6 bg-gradient-to-br from-[#1a0000]/85 to-[#3d0000]/75">
+                  <div data-testid={`card-testimonial-${i}`}>
+                    <div className="flex gap-1 mb-3">
+                      {Array.from({ length: t.rating }).map((_, j) => (
+                        <Star key={j} size={16} fill="#DAA520" className="text-yellow-500" />
+                      ))}
+                    </div>
+                    <p className="text-yellow-100/85 text-sm leading-relaxed mb-4 italic">"{t.text}"</p>
+                    <div className="flex items-center gap-3">
+                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-yellow-500 to-yellow-700 flex items-center justify-center text-black font-bold text-sm">
+                        {t.name.charAt(0)}
+                      </div>
+                      <span className="font-semibold text-yellow-200 text-sm">{t.name}</span>
+                    </div>
                   </div>
-                  <span className="font-semibold text-gray-900 text-sm">{t.name}</span>
-                </div>
-              </div>
+                </GlassCard>
+              </ScrollReveal>
             ))}
           </div>
         </div>

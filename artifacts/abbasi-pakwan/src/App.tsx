@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -11,6 +12,11 @@ import Services from "@/pages/Services";
 import Gallery from "@/pages/Gallery";
 import Booking from "@/pages/Booking";
 import NotFound from "@/pages/not-found";
+import CinematicLoader from "@/components/cinematic/CinematicLoader";
+import LiquidBackground from "@/components/cinematic/LiquidBackground";
+import FloatingSpices from "@/components/cinematic/FloatingSpices";
+import GoldenGate from "@/components/cinematic/GoldenGate";
+import SoundProvider from "@/components/cinematic/SoundProvider";
 
 const queryClient = new QueryClient();
 
@@ -18,7 +24,7 @@ function Router() {
   return (
     <>
       <Navbar />
-      <main>
+      <main className="relative z-10">
         <Switch>
           <Route path="/" component={Home} />
           <Route path="/menu" component={Menu} />
@@ -28,6 +34,7 @@ function Router() {
           <Route component={NotFound} />
         </Switch>
       </main>
+      <GoldenGate />
       <Footer />
       <WhatsAppButton />
     </>
@@ -35,13 +42,40 @@ function Router() {
 }
 
 function App() {
+  // Cinematic loader — only on first visit per session
+  const [showLoader, setShowLoader] = useState<boolean>(() => {
+    if (typeof window === "undefined") return true;
+    return sessionStorage.getItem("abbasi_entered") !== "1";
+  });
+
+  useEffect(() => {
+    if (!showLoader) {
+      document.body.style.overflow = "";
+    } else {
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [showLoader]);
+
+  const handleEnter = () => {
+    sessionStorage.setItem("abbasi_entered", "1");
+    setShowLoader(false);
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-        </WouterRouter>
-        <Toaster />
+        <SoundProvider>
+          <LiquidBackground />
+          <FloatingSpices count={18} />
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+          </WouterRouter>
+          <Toaster />
+          {showLoader && <CinematicLoader onEnter={handleEnter} />}
+        </SoundProvider>
       </TooltipProvider>
     </QueryClientProvider>
   );
