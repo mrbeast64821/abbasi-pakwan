@@ -4,6 +4,7 @@ import { Phone, MapPin, Clock, CheckCircle, Send } from "lucide-react";
 import GlitchIn from "@/components/cinematic/GlitchIn";
 import GoldPulseCard from "@/components/cinematic/GoldPulseCard";
 import { useSound } from "@/components/cinematic/SoundProvider";
+import { useWaxSeal } from "@/components/cinematic/WaxSeal";
 
 type FormData = {
   name: string;
@@ -29,7 +30,8 @@ const eventTypes = [
 ];
 
 export default function Booking() {
-  const { playHover, playSizzle, playBassDrop, playEnter, vibrate } = useSound();
+  const { playHover, playSizzle, playBassDrop, playEnter, playStamp, vibrate } = useSound();
+  const { stamp: stampSeal } = useWaxSeal();
   const onCallClick = () => { playBassDrop(); vibrate([12, 30, 18]); };
   const [formData, setFormData] = useState<FormData>({
     name: "",
@@ -73,7 +75,9 @@ export default function Booking() {
       return;
     }
     playBassDrop();
+    playStamp();
     vibrate([20, 40, 30]);
+    stampSeal("ABBASI");
     setSubmitted(true);
   };
 

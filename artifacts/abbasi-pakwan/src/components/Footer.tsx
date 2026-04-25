@@ -1,11 +1,18 @@
 import { Link } from "wouter";
 import { Phone, MapPin, Clock, Facebook, Instagram } from "lucide-react";
+import CalligraphySign from "./cinematic/CalligraphySign";
 
 export default function Footer() {
   return (
     <footer className="bg-[#3D0000] text-yellow-100">
       {/* Gold top border */}
       <div className="h-1 bg-gradient-to-r from-yellow-800 via-yellow-400 to-yellow-800" />
+
+      {/* Auto-writing Ustad signature */}
+      <div className="bg-gradient-to-b from-[#3D0000] to-[#2a0000] py-10 px-4 border-b border-yellow-900/40 flex flex-col items-center">
+        <p className="text-yellow-400/70 text-xs tracking-[0.4em] uppercase mb-3">Sealed by the Ustad</p>
+        <CalligraphySign className="max-w-md" />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">

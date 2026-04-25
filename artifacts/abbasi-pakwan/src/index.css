@@ -456,3 +456,87 @@ body[data-idle="1"] .steam-on-idle::after {
   body[data-idle="1"] .steam-on-idle::before,
   body[data-idle="1"] .steam-on-idle::after { animation: none; opacity: 0.25; }
 }
+
+/* ============================================================
+   Breathing Zoom — slow rhythmic 1 → 1.06 → 1 pulse on food images
+   ============================================================ */
+@keyframes breatheZoom {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50%      { transform: scale(1.06); filter: brightness(1.05); }
+}
+.breathing {
+  animation: breatheZoom 5.4s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Floating physics — 5px up/down for cards/icons */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+.float-y {
+  animation: floatY 5s ease-in-out infinite;
+  will-change: transform;
+}
+.float-y-delay {
+  animation-delay: 1.2s;
+}
+.float-y-slow {
+  animation-duration: 7s;
+}
+
+/* ============================================================
+   Gold-Neon focused inputs — used on Royal Sign-Up page
+   ============================================================ */
+.gold-neon-input {
+  background: rgba(20, 5, 5, 0.55);
+  border: 1.5px solid rgba(218, 165, 32, 0.35);
+  color: #fff7d6;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.2), 0 0 0 0 rgba(218,165,32,0);
+}
+.gold-neon-input::placeholder {
+  color: rgba(245, 208, 96, 0.4);
+}
+.gold-neon-input:focus {
+  outline: none;
+  border-color: #f5d060;
+  background: rgba(40, 12, 12, 0.65);
+  animation: goldNeonPulse 1.6s ease-in-out infinite;
+}
+@keyframes goldNeonPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 1px rgba(245, 208, 96, 0.5),
+      0 0 12px rgba(245, 208, 96, 0.45),
+      0 0 28px rgba(218, 165, 32, 0.25),
+      inset 0 0 8px rgba(245, 208, 96, 0.18);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1.5px rgba(255, 235, 140, 0.85),
+      0 0 22px rgba(245, 208, 96, 0.7),
+      0 0 50px rgba(218, 165, 32, 0.45),
+      inset 0 0 14px rgba(255, 235, 140, 0.32);
+  }
+}
+
+/* ============================================================
+   Royal Sign-Up page — Golden Pen cursor
+   Apply class `.royal-page` to the <body> to swap the cursor.
+   ============================================================ */
+body.royal-page,
+body.royal-page * {
+  cursor:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f5d060'/><stop offset='0.5' stop-color='%23ffe9a8'/><stop offset='1' stop-color='%23a07008'/></linearGradient></defs><g transform='rotate(-35 20 20)'><rect x='17' y='4' width='6' height='22' rx='1.5' fill='url(%23g)' stroke='%238b6914' stroke-width='0.6'/><polygon points='17,26 23,26 20,34' fill='%23222' stroke='%23f5d060' stroke-width='0.6'/><polygon points='19,30 21,30 20,33.5' fill='%23000'/><rect x='17' y='10' width='6' height='2' fill='%238b6914'/></g></svg>") 4 34, crosshair;
+}
+
+/* Calligraphy ink dot writer */
+@keyframes inkDrip {
+  0%, 100% { opacity: 0.7; transform: translateY(0); }
+  50%      { opacity: 1; transform: translateY(2px); }
+}
+.ink-drip {
+  animation: inkDrip 1.4s ease-in-out infinite;
+}

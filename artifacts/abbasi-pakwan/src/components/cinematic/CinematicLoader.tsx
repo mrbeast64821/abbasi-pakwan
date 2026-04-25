@@ -176,6 +176,7 @@ export default function CinematicLoader({ onEnter }: { onEnter: () => void }) {
     }
     setShards(arr);
     setStage("shattering");
+    try { window.dispatchEvent(new CustomEvent("abbasi-entered")); } catch {}
     setTimeout(onEnter, 1100);
   };
 

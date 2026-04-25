@@ -11,6 +11,7 @@ const navLinks = [
   { href: "/services", label: "Services" },
   { href: "/gallery", label: "Gallery" },
   { href: "/booking", label: "Book Now" },
+  { href: "/signup", label: "Royal Sign-Up" },
 ];
 
 export default function Navbar() {

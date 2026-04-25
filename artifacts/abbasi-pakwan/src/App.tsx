@@ -11,6 +11,7 @@ import Menu from "@/pages/Menu";
 import Services from "@/pages/Services";
 import Gallery from "@/pages/Gallery";
 import Booking from "@/pages/Booking";
+import SignUp from "@/pages/SignUp";
 import NotFound from "@/pages/not-found";
 import CinematicLoader from "@/components/cinematic/CinematicLoader";
 import LiquidBackground from "@/components/cinematic/LiquidBackground";
@@ -20,6 +21,12 @@ import SoundProvider from "@/components/cinematic/SoundProvider";
 import AuthModalProvider from "@/components/cinematic/AuthModal";
 import MouseSpotlight from "@/components/cinematic/MouseSpotlight";
 import IdleSteam from "@/components/cinematic/IdleSteam";
+import CursorMagic from "@/components/cinematic/CursorMagic";
+import CRTScanlines from "@/components/cinematic/CRTScanlines";
+import AmbientMusic from "@/components/cinematic/AmbientMusic";
+import AudioVisualizer from "@/components/cinematic/AudioVisualizer";
+import GoldDustOverlay from "@/components/cinematic/GoldDustOverlay";
+import WaxSealProvider from "@/components/cinematic/WaxSeal";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +41,7 @@ function Router() {
           <Route path="/services" component={Services} />
           <Route path="/gallery" component={Gallery} />
           <Route path="/booking" component={Booking} />
+          <Route path="/signup" component={SignUp} />
           <Route component={NotFound} />
         </Switch>
       </main>
@@ -66,17 +74,25 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <SoundProvider>
-          <AuthModalProvider>
-            <LiquidBackground />
-            <FloatingSpices count={18} />
-            <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-              <Router />
-            </WouterRouter>
-            <MouseSpotlight />
-            <IdleSteam />
-            <Toaster />
-            {showLoader && <CinematicLoader onEnter={handleEnter} />}
-          </AuthModalProvider>
+          <GoldDustOverlay>
+            <WaxSealProvider>
+              <AuthModalProvider>
+                <LiquidBackground />
+                <FloatingSpices count={18} />
+                <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+                  <Router />
+                </WouterRouter>
+                <MouseSpotlight />
+                <IdleSteam />
+                <CursorMagic />
+                <CRTScanlines />
+                <AmbientMusic />
+                <AudioVisualizer />
+                <Toaster />
+                {showLoader && <CinematicLoader onEnter={handleEnter} />}
+              </AuthModalProvider>
+            </WaxSealProvider>
+          </GoldDustOverlay>
         </SoundProvider>
       </TooltipProvider>
     </QueryClientProvider>

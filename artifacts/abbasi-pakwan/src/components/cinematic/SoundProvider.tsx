@@ -1,5 +1,4 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { Volume2, VolumeX } from "lucide-react";
 
 type Ctx = {
   enabled: boolean;
@@ -11,6 +10,9 @@ type Ctx = {
   playPop: () => void;
   playSizzle: (durationSec?: number) => void;
   playGlitch: () => void;
+  playFanfare: () => void;
+  playStamp: () => void;
+  playThud: () => void;
   vibrate: (pattern?: number | number[]) => void;
 };
 
@@ -24,6 +26,9 @@ const SoundCtx = createContext<Ctx>({
   playPop: () => {},
   playSizzle: () => {},
   playGlitch: () => {},
+  playFanfare: () => {},
+  playStamp: () => {},
+  playThud: () => {},
   vibrate: () => {},
 });
 
@@ -124,16 +129,12 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     vibrate([20, 40, 60]);
   }, [ensureCtx, vibrate]);
 
-  // Trailer-style sub-bass drop for primary CTAs
   const playBassDrop = useCallback(() => {
     const ac = ensureCtx();
     if (!ac) return;
-    // Sub-bass sweep
     makeOsc(ac, 220, "sine", 0.7, 0.22, 38);
     makeOsc(ac, 110, "sine", 0.9, 0.18, 28);
-    // Punchy click on top
     makeOsc(ac, 1200, "square", 0.05, 0.04, 220);
-    // Noise impact through low-pass
     const noise = ac.createBufferSource();
     noise.buffer = makeNoiseBuffer(ac, 0.25);
     const lp = ac.createBiquadFilter();
@@ -149,7 +150,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     vibrate([8, 30, 18]);
   }, [ensureCtx, vibrate]);
 
-  // Pop / whoosh for modal openings
   const playPop = useCallback(() => {
     const ac = ensureCtx();
     if (!ac) return;
@@ -158,7 +158,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     vibrate(15);
   }, [ensureCtx, vibrate]);
 
-  // Sizzling food sound — band-passed noise that simulates frying
   const playSizzle = useCallback((durationSec = 0.8) => {
     const now = performance.now();
     if (now - lastSizzleRef.current < 200) return;
@@ -182,7 +181,6 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     noise.stop(ac.currentTime + durationSec + 0.05);
   }, [ensureCtx]);
 
-  // Glitch zap — short broken square tones for menu shatter effect
   const playGlitch = useCallback(() => {
     const ac = ensureCtx();
     if (!ac) return;
@@ -192,19 +190,103 @@ export default function SoundProvider({ children }: { children: ReactNode }) {
     vibrate([5, 10, 5]);
   }, [ensureCtx, vibrate]);
 
+  // Royal trumpet fanfare — major arpeggio with brassy timbre
+  const playFanfare = useCallback(() => {
+    const ac = ensureCtx();
+    if (!ac) return;
+    const root = 392;
+    const notes = [root, root, root * 1.25, root * 1.5, root * 2];
+    const times = [0, 0.18, 0.36, 0.54, 0.78];
+    const durs = [0.16, 0.16, 0.16, 0.18, 0.9];
+    notes.forEach((f, i) => {
+      window.setTimeout(() => {
+        if (!ac) return;
+        const dur = durs[i];
+        const o1 = ac.createOscillator();
+        o1.type = "sawtooth";
+        o1.frequency.value = f;
+        const o2 = ac.createOscillator();
+        o2.type = "square";
+        o2.frequency.value = f * 2;
+        const lp = ac.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(2400, ac.currentTime);
+        lp.Q.value = 4;
+        const g = ac.createGain();
+        g.gain.setValueAtTime(0, ac.currentTime);
+        g.gain.linearRampToValueAtTime(0.10, ac.currentTime + 0.04);
+        g.gain.exponentialRampToValueAtTime(0.0008, ac.currentTime + dur);
+        o1.connect(lp);
+        o2.connect(lp);
+        lp.connect(g).connect(ac.destination);
+        o1.start();
+        o2.start();
+        o1.stop(ac.currentTime + dur + 0.05);
+        o2.stop(ac.currentTime + dur + 0.05);
+      }, times[i] * 1000);
+    });
+    vibrate([20, 40, 20, 40, 60]);
+  }, [ensureCtx, vibrate]);
+
+  // Wax seal stamp — wood thud + leathery slap
+  const playStamp = useCallback(() => {
+    const ac = ensureCtx();
+    if (!ac) return;
+    const noise = ac.createBufferSource();
+    noise.buffer = makeNoiseBuffer(ac, 0.3);
+    const bp = ac.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(220, ac.currentTime);
+    bp.frequency.exponentialRampToValueAtTime(80, ac.currentTime + 0.25);
+    bp.Q.value = 6;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.32, ac.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.3);
+    noise.connect(bp).connect(g).connect(ac.destination);
+    noise.start();
+    noise.stop(ac.currentTime + 0.32);
+    makeOsc(ac, 90, "sine", 0.35, 0.30, 38);
+    vibrate([40, 60, 40]);
+  }, [ensureCtx, vibrate]);
+
+  const playThud = useCallback(() => {
+    const ac = ensureCtx();
+    if (!ac) return;
+    makeOsc(ac, 70, "sine", 0.45, 0.32, 30);
+    const noise = ac.createBufferSource();
+    noise.buffer = makeNoiseBuffer(ac, 0.18);
+    const lp = ac.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(200, ac.currentTime);
+    lp.frequency.exponentialRampToValueAtTime(60, ac.currentTime + 0.18);
+    const ng = ac.createGain();
+    ng.gain.setValueAtTime(0.26, ac.currentTime);
+    ng.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.2);
+    noise.connect(lp).connect(ng).connect(ac.destination);
+    noise.start();
+    noise.stop(ac.currentTime + 0.22);
+    vibrate([60, 40, 30]);
+  }, [ensureCtx, vibrate]);
+
   return (
     <SoundCtx.Provider
-      value={{ enabled, toggle, playHover, playClick, playEnter, playBassDrop, playPop, playSizzle, playGlitch, vibrate }}
+      value={{
+        enabled,
+        toggle,
+        playHover,
+        playClick,
+        playEnter,
+        playBassDrop,
+        playPop,
+        playSizzle,
+        playGlitch,
+        playFanfare,
+        playStamp,
+        playThud,
+        vibrate,
+      }}
     >
       {children}
-      <button
-        onClick={toggle}
-        data-testid="button-sound-toggle"
-        aria-label={enabled ? "Mute sounds" : "Enable cinematic sounds"}
-        className="fixed bottom-6 left-6 z-[9998] w-11 h-11 rounded-full bg-black/60 hover:bg-black/80 backdrop-blur border border-yellow-500/40 text-yellow-400 flex items-center justify-center transition-all hover:scale-110 shadow-lg"
-      >
-        {enabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
-      </button>
     </SoundCtx.Provider>
   );
 }
